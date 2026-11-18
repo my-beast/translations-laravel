@@ -14,8 +14,8 @@ use MyBeast\Translations\Laravel\Refused;
 /**
  * `php artisan translations:pull`: writes lang/'s files in every other language of the project - the reviewed words,
  * and the machine's where the language uses them at once -, each group as a PHP file, the JSON file as it is. The
- * source language's files are never touched, and a file the service has no words for yet is left as it is. In a
- * deploy, a pull that fails changes nothing: the files in the repo are used.
+ * source language's files are never touched, and a file the service has no words for yet is left as it is. Each file
+ * is written as it comes: a pull that fails partway keeps the files it wrote, and the others stay as the repo has them.
  */
 class PullCommand extends Command
 {

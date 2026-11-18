@@ -44,13 +44,14 @@ php artisan translations:status          # how the app's strings stand
   reviewed words, and the machine's where the language uses them at once; a key with nothing to serve is left out,
   so Laravel falls back to the source language there. The source language's files are never touched, and a file
   the service has no words for yet is left as it is: no empty file is made, and words that are here are never
-  replaced by none. In a deploy, a pull that fails changes nothing: the files in the repo are used.
+  replaced by none. Each file is written as it comes: a pull that fails partway keeps the files it wrote, and the
+  others stay as the repo has them.
 - **check** is for CI. Words a person approved as they are pass, so a difference that is on purpose is accepted once.
 - A locale `lang/` spells its own way (`pt_BR`) keeps its folder; the service calls it `pt-BR`.
 - Packages' own words (`lang/vendor`) are left alone.
 
-The commands end with 0, 1 (a check found something), 2 (nothing to do here: no files, a wrong option) or 3 (the
-service did not take it), and say why in words.
+The commands end with 0, 1 (a check found something), 2 (nothing to do here: no files, or a push's `--existing`
+that is neither `machine` nor `reviewed`) or 3 (the service did not take it), and say why in words.
 
 ## Settings
 
@@ -73,6 +74,12 @@ For JSON files outside `lang/` (a front end's i18next files), use the `mybeast-t
 composer test          # the commands in a tiny Laravel app, against a stand-in of the service's API
 vendor/bin/pint --test
 ```
+
+### Releasing
+
+Add the version to `CHANGELOG.md`, then tag it: `git tag v0.2.0 && git push --tags`. Packagist reads the tag through
+its GitHub hook; there is no version in `composer.json`. The Tests workflow runs on the tag as on every push: Laravel 12
+on PHP 8.2 to 8.4, Laravel 13 on 8.3 and 8.4.
 
 ## Licence
 
