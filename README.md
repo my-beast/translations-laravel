@@ -79,7 +79,7 @@ vendor/bin/pint --test
 
 Add the version to `CHANGELOG.md`, then tag it: `git tag v0.2.0 && git push --tags`. Packagist reads the tag through
 its GitHub hook; there is no version in `composer.json`. The Tests workflow runs on the tag as on every push: Laravel 12
-on PHP 8.2 to 8.4, Laravel 13 on 8.3 and 8.4.
+on PHP 8.2 to 8.5, Laravel 13 on 8.3 to 8.5.
 
 ## Licence
 
